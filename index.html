@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guwyvoe — Kancelaria Prawna</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --parchment: #EDE6D6;
+    --warm-beige: #D9CDB8;
+    --gold: #B8996A;
+    --gold-dark: #8A7050;
+    --gold-light: #D4B98A;
+    --brown: #4A3728;
+    --brown-dark: #2E1F14;
+    --sienna: #7A5040;
+    --text-main: #2C1F14;
+    --text-muted: #6B5040;
+    --border-ornament: #C4A87A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background-color: var(--cream);
+    color: var(--text-main);
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(184,153,106,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(122,80,64,0.06) 0%, transparent 50%);
+    overflow-x: hidden;
+  }
+
+  /* ORNAMENT */
+  .ornament-divider {
+    text-align: center;
+    margin: 2rem 0;
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 0.5rem;
+    user-select: none;
+  }
+  .ornament-divider::before { content: '❧ ✦ '; }
+  .ornament-divider::after { content: ' ✦ ❧'; }
+
+  .section-ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.3rem;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(180deg, var(--brown-dark) 0%, var(--brown) 100%);
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(184,153,106,0.03) 20px, rgba(184,153,106,0.03) 40px);
+    pointer-events: none;
+  }
+
+  .header-top-stripe {
+    background: var(--gold);
+    height: 4px;
+    background-image: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold-dark) 60px, var(--gold) 120px);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .header-latin {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 0.85rem;
+    letter-spacing: 0.15rem;
+    margin-bottom: 0.8rem;
+    opacity: 0.85;
+  }
+
+  .firm-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    color: var(--gold-light);
+    letter-spacing: 0.3rem;
+    font-weight: 600;
+    line-height: 1;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    margin-bottom: 0.4rem;
+  }
+
+  .firm-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--warm-beige);
+    letter-spacing: 0.25rem;
+    font-weight: 300;
+    margin-bottom: 1.8rem;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(184,153,106,0.3);
+    padding-top: 1.2rem;
+    margin-top: 0.5rem;
+  }
+
+  nav a {
+    color: var(--warm-beige);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18rem;
+    padding: 0.5rem 1.4rem;
+    border-right: 1px solid rgba(184,153,106,0.2);
+    transition: color 0.3s, background 0.3s;
+  }
+
+  nav a:last-child { border-right: none; }
+  nav a:hover { color: var(--gold-light); background: rgba(184,153,106,0.08); }
+
+  /* HERO */
+  .hero {
+    background: var(--parchment);
+    border-bottom: 2px solid var(--border-ornament);
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold-dark) 40px, var(--gold) 80px);
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.3rem;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--brown-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sienna);
+  }
+
+  .hero-lead {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--brown);
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2rem;
+    padding: 0.9rem 2.5rem;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    transition: background 0.3s, color 0.3s;
+    text-transform: uppercase;
+  }
+  .hero-cta:hover { background: var(--gold-dark); color: var(--cream); }
+
+  /* MAIN CONTENT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section { padding: 4.5rem 0; }
+  section:nth-child(even) { background: var(--parchment); }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-title {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    color: var(--brown-dark);
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .about-text h3 {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.35rem;
+    color: var(--sienna);
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+
+  .stats-box {
+    background: var(--brown);
+    border: 1px solid var(--gold);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .stats-box::before, .stats-box::after {
+    content: '✦';
+    position: absolute;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+  .stats-box::before { top: 0.6rem; left: 0.8rem; }
+  .stats-box::after { bottom: 0.6rem; right: 0.8rem; }
+
+  .stat-item {
+    text-align: center;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(184,153,106,0.2);
+  }
+  .stat-item:last-child { border-bottom: none; }
+
+  .stat-number {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    color: var(--gold-light);
+    display: block;
+    font-weight: 600;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--warm-beige);
+    letter-spacing: 0.1rem;
+    font-weight: 300;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .service-card {
+    background: var(--cream);
+    border: 1px solid var(--border-ornament);
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(46,31,20,0.15);
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+  }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1rem;
+    color: var(--brown);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  .service-card p {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* TEAM */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .team-card {
+    text-align: center;
+    border: 1px solid var(--border-ornament);
+    padding: 2.5rem 1.5rem;
+    background: var(--cream);
+    position: relative;
+  }
+
+  .team-avatar {
+    width: 90px;
+    height: 90px;
+    background: var(--brown);
+    border: 2px solid var(--gold);
+    margin: 0 auto 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+  }
+
+  .team-name {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.2rem;
+    color: var(--brown-dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .team-role {
+    font-size: 0.82rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 0.8rem;
+  }
+
+  .team-bio {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* CONTACT */
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .contact-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  .contact-info h3 {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.3rem;
+    color: var(--brown-dark);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .contact-detail {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    margin-bottom: 1.3rem;
+    padding-bottom: 1.3rem;
+    border-bottom: 1px solid var(--warm-beige);
+  }
+  .contact-detail:last-of-type { border-bottom: none; }
+
+  .contact-detail-icon {
+    color: var(--gold);
+    font-size: 1rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+    width: 1.2rem;
+    text-align: center;
+  }
+
+  .contact-detail-text strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1rem;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-detail-text span {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* FORM */
+  .contact-form {
+    background: var(--brown);
+    border: 1px solid var(--gold);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .contact-form::before {
+    content: '— Formularz kontaktowy —';
+    display: block;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2rem;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+
+  .form-group {
+    margin-bottom: 1.3rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.15rem;
+    color: var(--warm-beige);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(245,240,232,0.07);
+    border: 1px solid rgba(184,153,106,0.4);
+    color: var(--warm-beige);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--gold);
+    background: rgba(245,240,232,0.1);
+  }
+
+  .form-group textarea { height: 120px; resize: vertical; }
+
+  .form-group select option { background: var(--brown-dark); color: var(--warm-beige); }
+
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--brown-dark);
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2rem;
+    padding: 0.9rem;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.3s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  .form-note {
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(217,205,184,0.5);
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown-dark);
+    border-top: 3px solid var(--gold);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    letter-spacing: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--warm-beige);
+    opacity: 0.7;
+    margin-bottom: 2rem;
+  }
+
+  .footer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-btn {
+    background: transparent;
+    border: 1px solid rgba(184,153,106,0.4);
+    color: var(--warm-beige);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15rem;
+    padding: 0.6rem 1.4rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .footer-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    background: rgba(184,153,106,0.1);
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(217,205,184,0.4);
+    letter-spacing: 0.05rem;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20,12,5,0.85);
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 2rem;
+  }
+  .modal-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+
+  .modal-box {
+    background: var(--cream);
+    border: 2px solid var(--gold);
+    max-width: 740px;
+    width: 100%;
+    margin: 2rem auto;
+    position: relative;
+  }
+
+  .modal-header {
+    background: var(--brown);
+    padding: 1.8rem 2rem;
+    border-bottom: 1px solid var(--gold);
+  }
+
+  .modal-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.2rem;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.2rem; right: 1.2rem;
+    background: none;
+    border: 1px solid rgba(184,153,106,0.4);
+    color: var(--gold-light);
+    font-size: 1rem;
+    width: 32px; height: 32px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--gold); background: rgba(184,153,106,0.15); }
+
+  .modal-body {
+    padding: 2.5rem 2rem;
+    max-height: 65vh;
+    overflow-y: auto;
+  }
+
+  .modal-body h2 {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.3rem;
+    color: var(--brown);
+    margin: 1.5rem 0 0.6rem;
+    font-weight: 400;
+    border-bottom: 1px solid var(--warm-beige);
+    padding-bottom: 0.4rem;
+  }
+
+  .modal-body p, .modal-body li {
+    font-size: 0.97rem;
+    color: var(--text-muted);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 0.8rem;
+  }
+
+  .modal-body ul { padding-left: 1.5rem; }
+  .modal-body li { margin-bottom: 0.4rem; }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none;
+    background: rgba(184,153,106,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 1.2rem;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* DECORATIVE RULE */
+  .baroque-rule {
+    text-align: center;
+    color: var(--border-ornament);
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+    letter-spacing: 0.8rem;
+  }
+
+  /* QUOTE BLOCK */
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    margin: 2rem 0;
+    background: rgba(184,153,106,0.05);
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--sienna);
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header-top-stripe"></div>
+<header>
+  <div class="header-inner">
+    <p class="header-latin">Iustitia est constans et perpetua voluntas ius suum cuique tribuendi</p>
+    <div class="firm-name">GUWYVOE</div>
+    <div class="firm-subtitle">Kancelaria Prawna &nbsp;·&nbsp; Warszawa</div>
+    <nav>
+      <a href="#o-nas">O Kancelarii</a>
+      <a href="#uslugi">Usługi</a>
+      <a href="#zespol">Zespół</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Założona Anno Domini 1998 · Warszawa</p>
+    <div class="baroque-rule">— ✦ —</div>
+    <h1>Prawo jest sztuką <em>dobra i słuszności</em></h1>
+    <p class="hero-lead">
+      Kancelaria Guwyvoe łączy ponad dwie dekady doświadczenia z głębokim rozumieniem polskiego i europejskiego systemu prawnego. Każdą sprawę traktujemy z najwyższą starannością i indywidualnym podejściem.
+    </p>
+    <a href="#kontakt" class="hero-cta">Umów konsultację</a>
+  </div>
+</section>
+
+<!-- O NAS -->
+<section id="o-nas">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-ornament">✦</div>
+      <h2 class="section-title">O Kancelarii Guwyvoe</h2>
+      <p class="section-desc">Tradycja, rzetelność i wiedza w służbie sprawiedliwości</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Historia i misja</h3>
+        <p>Kancelaria Prawna Guwyvoe powstała w 1998 roku z inicjatywy adwokata Antoniego Wierzbickiego, który po kilkuletniej praktyce w Prokuratorii Generalnej postanowił stworzyć miejsce, gdzie klient jest w centrum każdej decyzji procesowej.</p>
+        <p>Przez ponad ćwierć wieku budowaliśmy naszą reputację na fundamencie bezwzględnej rzetelności i dogłębnej znajomości prawa. Kancelaria specjalizuje się zarówno w sprawach indywidualnych, jak i kompleksowej obsłudze podmiotów gospodarczych wszelkich branż.</p>
+        <div class="quote-block">
+          „Każdy klient przychodzi do nas z problemem. Naszym obowiązkiem jest nie tylko rozwiązać go zgodnie z literą prawa, lecz przede wszystkim — zgodnie z jego duchem."
+        </div>
+        <p>Działamy w duchu zasad etyki adwokackiej, zachowując pełną poufność, bezstronność i lojalność wobec naszych mocodawców. Nasze biuro mieści się w historycznym centrum Warszawy, w odbudowanej kamienicy z 1912 roku.</p>
+        <h3 style="margin-top:1.5rem">Wartości</h3>
+        <p>Wierzymy, że prawo nie jest zbiorem suchych przepisów, lecz żywą materią kształtowaną przez ludzkie doświadczenia. Dlatego do każdej sprawy podchodzimy holistycznie — analizując nie tylko aspekty jurydyczne, lecz także ekonomiczne, społeczne i osobiste konteksty naszych klientów.</p>
+      </div>
+      <div class="stats-box">
+        <div class="stat-item">
+          <span class="stat-number">26+</span>
+          <span class="stat-label">Lat na rynku usług prawnych</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">3 400+</span>
+          <span class="stat-label">Wygranych i ugodowych spraw</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">94%</span>
+          <span class="stat-label">Klientów polecających nasze usługi</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">12</span>
+          <span class="stat-label">Specjalistów w zespole</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">6</span>
+          <span class="stat-label">Dziedzin prawa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USŁUGI -->
+<section id="uslugi">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-ornament">✦</div>
+      <h2 class="section-title">Zakres Usług</h2>
+      <p class="section-desc">Kompleksowa obsługa prawna — od doradztwa po salę sądową</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">⚖</div>
+        <h3>Prawo Cywilne</h3>
+        <p>Prowadzimy sprawy o ochronę dóbr osobistych, odszkodowania, roszczenia z tytułu umów oraz dziedziczenie. Reprezentujemy klientów na każdym etapie postępowania sądowego, w tym przed Sądem Najwyższym.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏛</div>
+        <h3>Prawo Gospodarcze</h3>
+        <p>Obsługa prawna przedsiębiorców obejmuje zakładanie i rejestrację spółek, sporządzanie umów handlowych, fuzje i przejęcia, a także restrukturyzację zadłużonych podmiotów gospodarczych.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Prawo Nieruchomości</h3>
+        <p>Transakcje kupna i sprzedaży, badanie stanu prawnego nieruchomości, umowy deweloperskie, regulacje prawne związane z zasiedzeniem oraz obsługa wspólnot mieszkaniowych i spółdzielni.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👨‍👩‍👧</div>
+        <h3>Prawo Rodzinne</h3>
+        <p>Sprawy o rozwód i separację, podział majątku wspólnego, ustalenie i zmianę alimentów, uregulowanie kontaktów z dziećmi oraz postępowania w sprawie władzy rodzicielskiej.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>Prawo Pracy</h3>
+        <p>Reprezentacja pracowników i pracodawców w sporach zbiorowych i indywidualnych, opiniowanie regulaminów pracy, mobbing i dyskryminacja, zwolnienia grupowe oraz odprawa pieniężna.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛡</div>
+        <h3>Prawo Karne</h3>
+        <p>Obrona w sprawach karnych i karnoskarbowych na każdym etapie postępowania — od przesłuchania podejrzanego po kasację. Reprezentacja oskarżycieli posiłkowych i pokrzywdzonych.</p>
+      </div>
+    </div>
+    <div class="ornament-divider" style="margin-top:3rem; color: var(--gold-dark); font-size:1rem;"></div>
+    <p style="text-align:center; font-size:0.95rem; color:var(--text-muted); font-style:italic; margin-top:1.5rem; max-width:600px; margin-left:auto; margin-right:auto;">
+      Świadczymy również usługi z zakresu prawa administracyjnego, prawa własności intelektualnej oraz reprezentacji przed organami podatkowymi i celno-skarbowymi.
+    </p>
+  </div>
+</section>
+
+<!-- ZESPÓŁ -->
+<section id="zespol">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-ornament">✦</div>
+      <h2 class="section-title">Nasz Zespół</h2>
+      <p class="section-desc">Doświadczeni prawnicy z pasją do sprawiedliwości</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">AW</div>
+        <div class="team-name">Antoni Wierzbicki</div>
+        <div class="team-role">Adwokat · Założyciel</div>
+        <p class="team-bio">Absolwent Wydziału Prawa UW, doktor nauk prawnych. Były prokurator, specjalista z zakresu prawa karnego i cywilnego. Ponad 28 lat doświadczenia zawodowego.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">MK</div>
+        <div class="team-name">Magdalena Kozłowska</div>
+        <div class="team-role">Radca Prawny · Partner</div>
+        <p class="team-bio">Ekspertka w prawie spółek i transakcjach M&A. Ukończyła studia prawnicze w Krakowie i podyplomowe w Wiedniu. Prowadzi największe sprawy gospodarcze kancelarii.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">PD</div>
+        <div class="team-name">Piotr Dąbrowski</div>
+        <div class="team-role">Adwokat · Prawo Pracy</div>
+        <p class="team-bio">Specjalista od sporów pracowniczych i zbiorowego prawa pracy. Autor publikacji w „Monitorze Prawa Pracy". Mediator sądowy certyfikowany przez Ministerstwo Sprawiedliwości.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">KS</div>
+        <div class="team-name">Karolina Szczepańska</div>
+        <div class="team-role">Aplikant · Nieruchomości</div>
+        <p class="team-bio">Specjalistka ds. nieruchomości i prawa geodezyjnego. Absolwentka SWPS z wyróżnieniem, laureatka konkursu prawniczego im. prof. Langrodego. Płynnie posługuje się angielskim i niemieckim.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-ornament">✦</div>
+      <h2 class="section-title">Skontaktuj się z nami</h2>
+      <p class="section-desc">Pierwsza konsultacja jest bezpłatna. Odpowiadamy w ciągu 24 godzin.</p>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Dane kontaktowe</h3>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <strong>Adres</strong>
+            <span>ul. Marszałkowska 89/7<br>00-693 Warszawa<br><em style="font-size:0.85rem">(wejście od ul. Wspólnej, IV piętro)</em></span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <strong>Telefon</strong>
+            <span>+48 22 417 63 90<br>+48 604 318 752 (dyżur)</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉</div>
+          <div class="contact-detail-text">
+            <strong>E-mail</strong>
+            <span>kancelaria@guwyvoe.pl<br>wierzbicki@guwyvoe.pl</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div class="contact-detail-text">
+            <strong>Godziny przyjęć</strong>
+            <span>Pon–Pt: 9:00–18:00<br>Sob: 10:00–14:00 (po umówieniu)<br>Niedziela: nieczynne</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🚇</div>
+          <div class="contact-detail-text">
+            <strong>Dojazd</strong>
+            <span>Metro: Centrum (M1)<br>Tramwaj: 7, 9, 22, 24 · Królewska</span>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem; padding: 1.2rem; border: 1px solid var(--border-ornament); background: rgba(184,153,106,0.05);">
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.7; font-style:italic; margin:0;">
+            Kancelaria jest zarejestrowana w Okręgowej Radzie Adwokackiej w Warszawie (nr wpisu: 3412) oraz w Izbie Radców Prawnych w Warszawie (nr KRS: 0000178345).
+          </p>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Imię i Nazwisko *</label>
+          <input type="text" id="f-name" placeholder="Jan Kowalski">
+        </div>
+        <div class="form-group">
+          <label>Adres e-mail *</label>
+          <input type="email" id="f-email" placeholder="jan@przykład.pl">
+        </div>
+        <div class="form-group">
+          <label>Numer telefonu</label>
+          <input type="tel" id="f-phone" placeholder="+48 600 000 000">
+        </div>
+        <div class="form-group">
+          <label>Dziedzina prawa</label>
+          <select id="f-area">
+            <option value="">— wybierz —</option>
+            <option>Prawo cywilne</option>
+            <option>Prawo gospodarcze</option>
+            <option>Prawo nieruchomości</option>
+            <option>Prawo rodzinne</option>
+            <option>Prawo pracy</option>
+            <option>Prawo karne</option>
+            <option>Inne</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Treść wiadomości *</label>
+          <textarea id="f-msg" placeholder="Proszę opisać swój problem lub pytanie..."></textarea>
+        </div>
+        <button class="form-submit" onclick="sendForm()">Wyślij wiadomość</button>
+        <div class="success-msg" id="success-msg">
+          ✦ &nbsp; Dziękujemy. Odpowiemy w ciągu 24 godzin. &nbsp; ✦
+        </div>
+        <p class="form-note">Wszelkie dane traktowane są z pełną poufnością zgodnie z RODO.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GUWYVOE</div>
+  <div class="footer-tagline">Kancelaria Prawna · Warszawa · od 1998 roku</div>
+  <div class="baroque-rule" style="color:rgba(184,153,106,0.3); margin-bottom:1.5rem;">— ✦ —</div>
+  <div class="footer-buttons">
+    <button class="footer-btn" onclick="openModal('terms')">Warunki korzystania</button>
+    <button class="footer-btn" onclick="openModal('privacy')">Polityka prywatności</button>
+  </div>
+  <p class="footer-copy">© 2024 Kancelaria Prawna Guwyvoe. Wszelkie prawa zastrzeżone. NIP: 527-014-63-91</p>
+</footer>
+
+<!-- MODAL: WARUNKI -->
+<div class="modal-overlay" id="modal-terms">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Warunki Korzystania z Usług</div>
+      <button class="modal-close" onclick="closeModal('terms')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Niniejszy dokument reguluje zasady korzystania z usług świadczonych przez Kancelarię Prawną Guwyvoe z siedzibą w Warszawie przy ul. Marszałkowskiej 89/7 (dalej: „Kancelaria").</p>
+
+      <h2>§ 1 — Postanowienia ogólne</h2>
+      <p>Kancelaria świadczy usługi doradztwa prawnego, reprezentacji sądowej i pozasądowej oraz sporządzania dokumentów prawnych wyłącznie na podstawie odrębnie zawartej umowy o świadczenie pomocy prawnej (pełnomocnictwo lub umowa zlecenia).</p>
+      <p>Informacje zawarte na stronie internetowej Kancelarii mają charakter wyłącznie informacyjny i nie stanowią opinii prawnej ani porady prawnej w rozumieniu przepisów o adwokaturze i radcach prawnych.</p>
+
+      <h2>§ 2 — Umowa o świadczenie usług</h2>
+      <p>Zawarcie umowy z Kancelarią następuje na piśmie lub w formie dokumentowej, po uprzednim uzgodnieniu zakresu zlecenia, wynagrodzenia i harmonogramu prac. Kancelaria zastrzega sobie prawo odmowy przyjęcia zlecenia bez podania przyczyny, w szczególności gdy zachodzi konflikt interesów.</p>
+      <ul>
+        <li>Pełnomocnictwo procesowe wymaga formy pisemnej pod rygorem nieważności.</li>
+        <li>Umowy zlecenia zawierane są co do zasady na czas określony, z możliwością przedłużenia.</li>
+        <li>Wynagrodzenie ustalane jest indywidualnie lub na podstawie cennika opublikowanego przez Kancelarię.</li>
+        <li>Kancelaria może pobierać zaliczkę na poczet przyszłych kosztów i wynagrodzenia.</li>
+      </ul>
+
+      <h2>§ 3 — Odpowiedzialność Kancelarii</h2>
+      <p>Kancelaria objęta jest obowiązkowym ubezpieczeniem odpowiedzialności cywilnej adwokatów i radców prawnych zgodnie z obowiązującymi przepisami. Odpowiedzialność Kancelarii ogranicza się do rzeczywistych szkód wyrządzonych z winy umyślnej lub rażącego niedbalstwa, nie więcej niż suma ubezpieczenia OC.</p>
+      <p>Kancelaria nie ponosi odpowiedzialności za skutki wynikające z nieprzekazania przez Klienta pełnych, rzetelnych i aktualnych informacji dotyczących sprawy.</p>
+
+      <h2>§ 4 — Poufność i tajemnica zawodowa</h2>
+      <p>Adwokaci i radcowie prawni zatrudnieni w Kancelarii są bezwzględnie związani tajemnicą zawodową, której zakres regulują odpowiednio Ustawa z dnia 26 maja 1982 r. Prawo o adwokaturze oraz Ustawa z dnia 6 lipca 1982 r. o radcach prawnych. Tajemnica zawodowa nie jest ograniczona w czasie.</p>
+
+      <h2>§ 5 — Wynagrodzenie i płatności</h2>
+      <p>Wynagrodzenie za usługi Kancelarii płatne jest na podstawie wystawionej faktury VAT, w terminie 14 dni od jej wystawienia, przelewem na rachunek bankowy wskazany na fakturze. Za zwłokę w płatności Kancelaria nalicza ustawowe odsetki za opóźnienie w transakcjach handlowych.</p>
+
+      <h2>§ 6 — Rozwiązanie umowy</h2>
+      <p>Każda ze stron może wypowiedzieć umowę o świadczenie pomocy prawnej z zachowaniem 14-dniowego okresu wypowiedzenia. W przypadku wypowiedzenia umowy przez Kancelarię z ważnych powodów, Kancelaria zobowiązana jest podjąć niezbędne działania zabezpieczające interesy Klienta przez ten okres.</p>
+
+      <h2>§ 7 — Prawo właściwe i jurysdykcja</h2>
+      <p>Do wszelkich stosunków prawnych wynikających z umów zawartych z Kancelarią stosuje się prawo polskie. Wszelkie spory będą rozstrzygane przez sąd właściwy dla siedziby Kancelarii, chyba że przepisy prawa stanowią inaczej.</p>
+
+      <h2>§ 8 — Zmiany warunków</h2>
+      <p>Kancelaria zastrzega sobie prawo zmiany niniejszych warunków. O wszelkich zmianach Klienci będą informowani drogą elektroniczną lub pisemnie z co najmniej 30-dniowym wyprzedzeniem.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PRYWATNOŚĆ -->
+<div class="modal-overlay" id="modal-privacy">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Polityka Prywatności</div>
+      <button class="modal-close" onclick="closeModal('privacy')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Kancelaria Prawna Guwyvoe przywiązuje najwyższą wagę do ochrony Państwa danych osobowych. Niniejsza Polityka Prywatności opisuje zasady przetwarzania i ochrony danych osobowych uzyskiwanych za pośrednictwem strony internetowej i w toku świadczenia usług prawnych.</p>
+
+      <h2>1. Administrator danych</h2>
+      <p>Administratorem Państwa danych osobowych jest Kancelaria Prawna Guwyvoe, adw. Antoni Wierzbicki, ul. Marszałkowska 89/7, 00-693 Warszawa, NIP: 527-014-63-91. W sprawach ochrony danych można kontaktować się pod adresem: iodo@guwyvoe.pl lub listownie na adres siedziby.</p>
+
+      <h2>2. Cel i podstawa prawna przetwarzania</h2>
+      <p>Dane osobowe przetwarzane są w następujących celach:</p>
+      <ul>
+        <li><strong>Świadczenie usług prawnych</strong> — na podstawie art. 6 ust. 1 lit. b RODO (wykonanie umowy).</li>
+        <li><strong>Odpowiedź na zapytania formularzowe</strong> — na podstawie art. 6 ust. 1 lit. f RODO (uzasadniony interes administratora).</li>
+        <li><strong>Wypełnienie obowiązków prawnych</strong> — na podstawie art. 6 ust. 1 lit. c RODO (np. obowiązki AML, przechowywanie dokumentacji).</li>
+        <li><strong>Marketing usług własnych</strong> — wyłącznie za uprzednio wyrażoną zgodą, na podstawie art. 6 ust. 1 lit. a RODO.</li>
+      </ul>
+
+      <h2>3. Kategorie przetwarzanych danych</h2>
+      <p>W zależności od charakteru sprawy, Kancelaria może przetwarzać: dane identyfikacyjne (imię, nazwisko, PESEL/NIP), dane kontaktowe (adres, e-mail, telefon), dane dotyczące sytuacji prawnej i majątkowej Klienta, a w sprawach karnych — dane szczególnych kategorii, tj. dane o skazaniach i naruszeniach prawa (art. 10 RODO).</p>
+
+      <h2>4. Odbiorcy danych</h2>
+      <p>Dane osobowe Klientów mogą być przekazywane wyłącznie podmiotom, którym Kancelaria jest zobowiązana lub uprawniona je ujawnić na mocy przepisów prawa, a także podmiotom świadczącym usługi wspomagające działalność Kancelarii (np. biuro rachunkowe, dostawca usług IT), z którymi Kancelaria zawarła stosowne umowy powierzenia przetwarzania danych.</p>
+
+      <h2>5. Okres przechowywania danych</h2>
+      <p>Dane przetwarzane w związku ze świadczeniem pomocy prawnej przechowywane są przez okres wynikający z przepisów prawa lub przez czas niezbędny do obrony przed roszczeniami, nie krócej niż 10 lat od zakończenia sprawy. Dane z formularzy kontaktowych — przez 12 miesięcy od ostatniego kontaktu.</p>
+
+      <h2>6. Prawa osób, których dane dotyczą</h2>
+      <p>Przysługują Państwu następujące prawa:</p>
+      <ul>
+        <li>Prawo dostępu do danych (art. 15 RODO)</li>
+        <li>Prawo do sprostowania danych (art. 16 RODO)</li>
+        <li>Prawo do usunięcia danych (art. 17 RODO), z zastrzeżeniem obowiązków prawnych Kancelarii</li>
+        <li>Prawo do ograniczenia przetwarzania (art. 18 RODO)</li>
+        <li>Prawo do przenoszenia danych (art. 20 RODO)</li>
+        <li>Prawo do sprzeciwu (art. 21 RODO)</li>
+        <li>Prawo do cofnięcia zgody w dowolnym momencie (bez wpływu na zgodność przetwarzania przed cofnięciem)</li>
+      </ul>
+      <p>Żądania w powyższym zakresie należy kierować na adres iodo@guwyvoe.pl. Przysługuje Państwu także prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</p>
+
+      <h2>7. Pliki cookies</h2>
+      <p>Strona internetowa Kancelarii używa wyłącznie niezbędnych plików cookies, zapewniających jej prawidłowe funkcjonowanie. Nie stosujemy cookies analitycznych ani marketingowych bez Państwa uprzedniej zgody. Ustawienia cookies można zmienić w przeglądarce internetowej.</p>
+
+      <h2>8. Bezpieczeństwo danych</h2>
+      <p>Kancelaria stosuje odpowiednie techniczne i organizacyjne środki bezpieczeństwa, w tym szyfrowanie transmisji danych (TLS), kontrolę dostępu do systemów informatycznych, szyfrowanie dysków oraz regularne kopie zapasowe. Personel Kancelarii zobowiązany jest do zachowania danych w tajemnicy.</p>
+
+      <h2>9. Zmiany polityki</h2>
+      <p>O istotnych zmianach niniejszej Polityki Prywatności informujemy poprzez ogłoszenie na stronie internetowej z podaniem daty ostatniej aktualizacji. Aktualna wersja: 15 marca 2024 r.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(type) {
+  const id = type === 'terms' ? 'modal-terms' : 'modal-privacy';
+  document.getElementById(id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(type) {
+  const id = type === 'terms' ? 'modal-terms' : 'modal-privacy';
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', function(e) {
+    if (e.target === this) {
+      this.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.active').forEach(el => {
+      el.classList.remove('active');
+    });
+    document.body.style.overflow = '';
+  }
+});
+
+function sendForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
+  if (!name || !email || !msg) {
+    alert('Proszę wypełnić pola oznaczone gwiazdką (*).');
+    return;
+  }
+  const successEl = document.getElementById('success-msg');
+  successEl.style.display = 'block';
+  setTimeout(() => { successEl.style.display = 'none'; }, 6000);
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-email').value = '';
+  document.getElementById('f-phone').value = '';
+  document.getElementById('f-area').value = '';
+  document.getElementById('f-msg').value = '';
+}
+
+document.querySelectorAll('nav a, a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
